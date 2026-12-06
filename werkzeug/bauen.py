@@ -158,7 +158,7 @@ for nr, slug, titel, stufe in KAPITEL:
   <p class="lead">{html.escape(u["anleitung"])}</p>
   {uebung(u["typ"], u["daten"], u["slug"])}
   <noscript><p>Für diese Übung muss JavaScript im Browser aktiviert sein.</p></noscript>
-  <nav class="weiter" aria-label="Navigation"><a href="../kapitel/{slug}.html">Zurück zu Kapitel {nr}</a><a href="../index.html">Zur Übersicht</a></nav>
+  <nav class="weiter" aria-label="Navigation"><a href="../kapitel/{slug}.html">Zurück zu Kapitel {nr}</a><a href="../uebungen.html">Alle Übungen</a></nav>
 </article>"""
         seite(f"uebungen/{u['slug']}.html", u["titel"], inhalt, stufe=stufe,
               krumen=[("Notenlehre", "../index.html"), (f"Kapitel {nr}", f"../kapitel/{slug}.html"), ("Übung", None)],
@@ -178,6 +178,32 @@ for w in WERKZEUGE:
 </article>"""
     seite(f"werkzeuge/{w['slug']}.html", w["titel"], inhalt, stufe=5 if w["slug"] == "quintenzirkel" else 1 if w["slug"] == "taktbaukasten" else 3,
           krumen=[("Notenlehre", "../index.html"), (w["titel"], None)], beschreibung=w["kurz"], skripte=JS_NOTEN)
+
+# ======================================================================
+# Übungsbereich: nur die Übungen, nach Kapiteln geordnet
+_bloecke = []
+for nr, slug, titel, stufe in KAPITEL:
+    if nr not in FREI or not INHALT[nr]["uebungen"]:
+        continue
+    _bloecke.append(f"""
+  <section class="bereich reihe-{stufe}" aria-labelledby="ue-k{nr}">
+    <h2 id="ue-k{nr}">Kapitel {nr}: {html.escape(titel)}</h2>
+    <p class="hinweis"><a href="kapitel/{slug}.html">Zum Lerntext von Kapitel {nr}</a>, falls du etwas nachlesen möchtest.</p>
+    {kachel_liste(INHALT[nr]["uebungen"], "uebungen")}
+  </section>""")
+_test = ('<section class="bereich reihe-5" aria-labelledby="ue-test"><h2 id="ue-test">Zum Schluss</h2>'
+         '<p class="knopfreihe"><a class="knopf" href="uebungen/abschlusstest.html" data-uebung="abschlusstest">Abschlusstest: 20 Fragen quer durch alle Kapitel</a></p></section>') if 12 in FREI else ""
+seite("uebungen.html", "Alle Übungen", f"""
+<div class="huelle">
+  <section class="bereich">
+    <h1>Alle Übungen</h1>
+    <p class="hinweis">Hier findest du alle Übungen auf einen Blick, ohne Lerntexte. Such dir aus, was du üben möchtest. Gelöste Übungen werden markiert.</p>
+    <p class="knopfreihe"><a class="knopf leise" href="index.html">Zum Lernpfad mit Lerntexten</a></p>
+  </section>
+  {''.join(_bloecke)}
+  {_test}
+</div>
+""", krumen=[("Notenlehre", "index.html"), ("Alle Übungen", None)], beschreibung="Alle Übungen zur Notenlehre auf einen Blick, nach Kapiteln geordnet.", skripte=JS_NOTEN)
 
 # ======================================================================
 # Startseite: Lernpfad
@@ -225,6 +251,7 @@ seite("index.html", "Notenlehre", f"""
     <p class="hinweis">Die Kapitel bauen aufeinander auf.{" Jede Stufe wird freigeschaltet, sobald du alle Übungen der vorherigen Stufe gelöst hast (mindestens 80 Prozent richtig)." if STUFENWEISE else " Wer unsicher ist, fängt vorne an; wer schon sicher ist, springt direkt zu seinem Thema."}</p>
     <p class="legende" id="fortschritt-info">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Mit einem Fortschrittscode kannst du auf einem anderen Gerät weitermachen. <button class="knopf leise klein" type="button" id="fortschritt-reset">Fortschritt zurücksetzen</button></p>
     <div id="fortschritt-code"></div>
+    <p class="knopfreihe"><a class="knopf" href="uebungen.html">Nur üben: alle Übungen auf einen Blick</a></p>
     <div class="lernpfad">{''.join(pfad)}</div>
     {abschluss}
   </section>
