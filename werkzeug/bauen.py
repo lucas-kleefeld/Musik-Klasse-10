@@ -208,6 +208,7 @@ seite("uebungen.html", "Alle Übungen", f"""
 # ======================================================================
 # Kursarbeit: Checkliste und zwei Probearbeiten
 import kursarbeit as KA
+import qr as QR
 from basis import uebung as _uebung
 _ueb_titel = {u["slug"]: kurztitel(u["titel"]) for _nr in FREI for u in INHALT[_nr]["uebungen"]}
 _kap = {k[0]: k for k in KAPITEL}
@@ -227,6 +228,7 @@ for _i, (_thema, _kaps, _punkte) in enumerate(KA.CHECKLISTE):
 
 seite("kursarbeit/index.html", "Kursarbeit: Checkliste", f"""
 <article class="spalte lerntext ka-checkliste">
+  <div class="ka-qr" aria-hidden="true">{QR.svg("https://lucas-kleefeld.github.io/Musik-Klasse-10/kursarbeit/index.html", "QR-Code zur Checkliste")}<span>Checkliste online</span></div>
   <p class="kapitel-nr">Vorbereitung auf die Kursarbeit</p>
   <h1>Checkliste Notenlehre</h1>
   <p class="nur-druck ka-name">Name: ____________________________ &nbsp; Datum: ______________</p>
