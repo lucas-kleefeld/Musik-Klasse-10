@@ -575,3 +575,20 @@ main.stufe-gesperrt { display: none; }
 .code-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; margin-bottom: 0.8rem; }
 .fortschritts-code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 1.35rem; font-weight: 700; letter-spacing: 0.08em; }
 .code-form input.lang { width: 12em; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Prüfungsmodus und Kursarbeit */
+.option.gewaehlt { border-color: var(--farbe); background: var(--farbe-hell); box-shadow: inset 0 0 0 1px var(--farbe); }
+.ka-aufgabe { margin: 2rem 0; }
+.ka-aufgabe > h2 { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; align-items: baseline; }
+.ka-punkte { font-family: var(--schrift-text); font-size: 0.95rem; font-weight: 700; color: var(--farbe); }
+.checkliste { list-style: none; padding: 0; margin: 0.8rem 0 1.4rem; display: grid; gap: 0.5rem; }
+.checkliste li { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.75rem; align-items: start; background: var(--flaeche); border: 2px solid var(--linie); border-radius: var(--radius-klein); padding: 0.65rem 0.85rem; }
+.checkliste input { width: 1.3rem; height: 1.3rem; margin-top: 0.15rem; accent-color: var(--farbe); }
+.checkliste label { cursor: pointer; }
+.checkliste .ka-links { grid-column: 2; font-size: 0.9rem; color: var(--tinte-weich); }
+.checkliste li:has(input:checked) { border-color: var(--farbe); background: var(--farbe-hell); }
+.ka-stand { font-weight: 700; }
+@media print {
+  .checkliste li { break-inside: avoid; border-width: 1px; }
+  .ka-links, .ka-nicht-drucken { display: none !important; }
+}

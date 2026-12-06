@@ -175,6 +175,7 @@
      Übung: Notenquiz (Fragen mit Notenbildern)
      --------------------------------------------------------- */
   function notenquiz(box, daten) {
+    if (daten.pruefung) return notenquizPruefung(box, daten);
     var fragen = mischen(daten.fragen), beantwortet = 0, richtig = 0;
     var stand = el("div", { class: "punktestand", role: "status", "aria-live": "polite" }, [el("span"), el("button", { class: "knopf", type: "button", text: "Neu starten", onclick: function () { box.innerHTML = ""; notenquiz(box, daten); } })]);
     function standText() { stand.firstChild.textContent = richtig + " von " + beantwortet + " richtig" + (beantwortet < fragen.length ? " (" + (fragen.length - beantwortet) + " offen)" : " – " + lob(richtig / fragen.length)); }
@@ -210,6 +211,58 @@
       box.appendChild(karte);
     });
     box.appendChild(stand); standText();
+  }
+
+  /* Notenquiz im Prüfungsmodus: erst alle Fragen beantworten, dann auswerten */
+  function notenquizPruefung(box, daten) {
+    var karten = [];
+    var rueck = el("p", { class: "rueckmeldung", "aria-live": "polite" }), hinweis = el("p", { class: "legende loesung-sperre", "aria-live": "polite" });
+    daten.fragen.forEach(function (f, nr) {
+      var karte = el("div", { class: "frage-karte" });
+      karte.appendChild(el("p", { class: "frage", text: (nr + 1) + ". " + f.frage }));
+      if (f.noten) karte.appendChild(el("div", { class: "frage-noten", html: noten(f.noten, f.spec).svg }));
+      var opts = el("div", { class: "optionen" + (f.optionen.some(function (o) { return typeof o === "object"; }) ? " noten-optionen" : "") });
+      var reihenfolge = mischen(f.optionen.map(function (o, i) { return { o: o, i: i }; }));
+      var erkl = el("p", { class: "erklaerung", hidden: "" });
+      var c = { gewaehlt: null, knoepfe: [], f: f, erkl: erkl };
+      reihenfolge.forEach(function (r, idx) {
+        var inhalt = typeof r.o === "object" ? el("span", { class: "opt-noten", html: noten(r.o.noten, r.o.spec).svg }) : el("span", { text: r.o });
+        var b = el("button", { type: "button", class: "option", "aria-pressed": "false" }, [inhalt]);
+        if (typeof r.o === "object") b.setAttribute("aria-label", "Notenbild " + (idx + 1));
+        b.dataset.i = r.i;
+        b.addEventListener("click", function () {
+          c.gewaehlt = r.i;
+          c.knoepfe.forEach(function (k) { k.setAttribute("aria-pressed", k === b ? "true" : "false"); k.classList.toggle("gewaehlt", k === b); });
+          aktual();
+        });
+        c.knoepfe.push(b); opts.appendChild(b);
+      });
+      karte.appendChild(opts); karte.appendChild(erkl); box.appendChild(karte);
+      karten.push(c);
+    });
+    var p = el("button", { class: "knopf", type: "button", text: "Auswerten", onclick: auswerten });
+    var n = el("button", { class: "knopf leise", type: "button", text: "Neu starten", onclick: function () { box.innerHTML = ""; notenquizPruefung(box, daten); } });
+    box.appendChild(el("div", { class: "knopfreihe" }, [p, n])); box.appendChild(hinweis); box.appendChild(rueck);
+    function offen() { return karten.filter(function (c) { return c.gewaehlt === null; }).length; }
+    function aktual() { sperre([p], hinweis, offen, "Frage", "Fragen"); }
+    function auswerten() {
+      if (offen()) return;
+      var r = 0;
+      karten.forEach(function (c) {
+        var ok = c.gewaehlt === c.f.richtig; if (ok) r++;
+        c.knoepfe.forEach(function (k) {
+          k.disabled = true; k.classList.remove("gewaehlt");
+          var i = +k.dataset.i;
+          if (i === c.f.richtig) k.classList.add("ist-richtig");
+          else if (i === c.gewaehlt) k.classList.add("ist-falsch");
+        });
+        c.erkl.hidden = false; c.erkl.className = "erklaerung " + (ok ? "gut" : "schlecht");
+        c.erkl.textContent = (ok ? "Richtig! " : "Leider falsch. ") + (c.f.erklaerung || "");
+      });
+      p.disabled = true;
+      rueckmeldung(rueck, r, karten.length);
+    }
+    aktual();
   }
 
   /* ---------------------------------------------------------

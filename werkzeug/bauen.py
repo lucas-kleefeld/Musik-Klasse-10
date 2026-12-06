@@ -91,7 +91,7 @@ def kap_titel(nr):
 
 # ======================================================================
 # alte Seiten entfernen (gesperrte Kapitel dürfen nicht stehen bleiben)
-for ordner in ("kapitel", "aufgaben", "uebungen", "werkzeuge"):
+for ordner in ("kapitel", "aufgaben", "uebungen", "werkzeuge", "kursarbeit"):
     shutil.rmtree(os.path.join(REPO, ordner), ignore_errors=True)
 
 freie = [k for k in KAPITEL if k[0] in FREI]
@@ -206,6 +206,61 @@ seite("uebungen.html", "Alle Übungen", f"""
 """, krumen=[("Notenlehre", "index.html"), ("Alle Übungen", None)], beschreibung="Alle Übungen zur Notenlehre auf einen Blick, nach Kapiteln geordnet.", skripte=JS_NOTEN)
 
 # ======================================================================
+# Kursarbeit: Checkliste und zwei Probearbeiten
+import kursarbeit as KA
+from basis import uebung as _uebung
+_ueb_titel = {u["slug"]: kurztitel(u["titel"]) for _nr in FREI for u in INHALT[_nr]["uebungen"]}
+_kap = {k[0]: k for k in KAPITEL}
+_bl = []
+for _i, (_thema, _kaps, _punkte) in enumerate(KA.CHECKLISTE):
+    _items = []
+    for _j, (_text, _uebs) in enumerate(_punkte):
+        _links = []
+        for _k in _kaps:
+            if _k in FREI:
+                _links.append(f'<a href="../kapitel/{_kap[_k][1]}.html">Lerntext Kapitel {_k}</a>')
+        _links += [f'<a href="../uebungen/{u}.html">Übung: {html.escape(_ueb_titel[u])}</a>' for u in _uebs if u in _ueb_titel]
+        _id = f"ka-{_i}-{_j}"
+        _items.append(f'<li><input type="checkbox" id="{_id}"><label for="{_id}">Ich kann {html.escape(_text)}</label>'
+                      + (f'<span class="ka-links">{" · ".join(_links)}</span>' if _links else "") + "</li>")
+    _bl.append(f'<h3>{html.escape(_thema)}</h3><ul class="checkliste">{"".join(_items)}</ul>')
+
+seite("kursarbeit/index.html", "Kursarbeit: Checkliste", f"""
+<article class="spalte lerntext">
+  <p class="kapitel-nr">Vorbereitung auf die Kursarbeit</p>
+  <h1>Checkliste Notenlehre</h1>
+  <p class="lead">Die Kursarbeit umfasst alle Themen der Notenlehre außer Intervallen und Quintenzirkel. Geh die Liste durch und hake ab, was du sicher kannst. Wo du unsicher bist, helfen dir die Links zum Lerntext und zu passenden Übungen.</p>
+  <div class="knopfreihe ka-nicht-drucken">
+    <a class="knopf" href="probearbeit-a.html">Probearbeit A</a>
+    <a class="knopf" href="probearbeit-b.html">Probearbeit B</a>
+    <button type="button" class="knopf leise" id="ka-drucken">Checkliste drucken</button>
+  </div>
+  <p class="ka-stand" id="ka-stand" aria-live="polite"></p>
+  {"".join(_bl)}
+  <p class="legende ka-nicht-drucken">Deine Häkchen werden nur in diesem Browser auf diesem Gerät gespeichert. <button type="button" class="knopf leise klein" id="ka-reset">Alle Häkchen entfernen</button></p>
+  <nav class="weiter" aria-label="Navigation"><a href="../index.html">Zur Übersicht</a><a href="probearbeit-a.html">Weiter: Probearbeit A</a></nav>
+</article>""", krumen=[("Notenlehre", "../index.html"), ("Kursarbeit", None)],
+     beschreibung="Checkliste zur Vorbereitung auf die Kursarbeit Notenlehre (ohne Intervalle und Quintenzirkel).", skripte=["assets/kursarbeit.js"])
+
+for _key, _pa in KA.PROBEARBEITEN.items():
+    _gesamt = sum(KA.punkte(t, d) for _, t, d in _pa["aufgaben"])
+    _teile = []
+    for _n, (_titel, _typ, _daten) in enumerate(_pa["aufgaben"], 1):
+        _teile.append(f'<section class="ka-aufgabe"><h2>Aufgabe {_n}: {html.escape(_titel)} <span class="ka-punkte">{KA.punkte(_typ, _daten)} Punkte</span></h2>'
+                      f'{_uebung(_typ, _daten, f"pa-{_key}-{_n}")}</section>')
+    _ander = "b" if _key == "a" else "a"
+    seite(f"kursarbeit/probearbeit-{_key}.html", f"Kursarbeit: {_pa['titel']}", f"""
+<article class="spalte lerntext uebung-seite">
+  <p class="kapitel-nr">Vorbereitung auf die Kursarbeit</p>
+  <h1>{_pa['titel']}</h1>
+  <p class="lead">Bearbeite die Aufgaben wie in einer echten Kursarbeit, am besten ohne Lerntexte und in etwa 45 Minuten. Jede Aufgabe kannst du erst prüfen, wenn du sie vollständig bearbeitet hast. Insgesamt sind {_gesamt} Punkte möglich.</p>
+  {"".join(_teile)}
+  <noscript><p>Für die Probearbeit muss JavaScript im Browser aktiviert sein.</p></noscript>
+  <nav class="weiter" aria-label="Navigation"><a href="index.html">Zur Checkliste</a><a href="probearbeit-{_ander}.html">{"Weiter: Probearbeit B" if _key == "a" else "Zurück: Probearbeit A"}</a></nav>
+</article>""", krumen=[("Notenlehre", "../index.html"), ("Kursarbeit", "index.html"), (_pa["titel"], None)],
+          beschreibung=f"{_pa['titel']} zur Kursarbeit Notenlehre", skripte=["assets/uebungen.js"] + JS_NOTEN)
+
+# ======================================================================
 # Startseite: Lernpfad
 pfad = []
 for stufe, (sname, klasse) in STUFEN.items():
@@ -251,7 +306,7 @@ seite("index.html", "Notenlehre", f"""
     <p class="hinweis">Die Kapitel bauen aufeinander auf.{" Jede Stufe wird freigeschaltet, sobald du alle Übungen der vorherigen Stufe gelöst hast (mindestens 80 Prozent richtig)." if STUFENWEISE else " Wer unsicher ist, fängt vorne an; wer schon sicher ist, springt direkt zu seinem Thema."}</p>
     <p class="legende" id="fortschritt-info">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Mit einem Fortschrittscode kannst du auf einem anderen Gerät weitermachen. <button class="knopf leise klein" type="button" id="fortschritt-reset">Fortschritt zurücksetzen</button></p>
     <div id="fortschritt-code"></div>
-    <p class="knopfreihe"><a class="knopf" href="uebungen.html">Nur üben: alle Übungen auf einen Blick</a></p>
+    <p class="knopfreihe"><a class="knopf" href="uebungen.html">Nur üben: alle Übungen auf einen Blick</a> <a class="knopf leise" href="kursarbeit/index.html">Kursarbeit: Checkliste und Probearbeiten</a></p>
     <div class="lernpfad">{''.join(pfad)}</div>
     {abschluss}
   </section>

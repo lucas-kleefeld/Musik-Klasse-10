@@ -60,3 +60,7 @@ Alle HTML-Seiten entstehen aus den Python-Dateien in `werkzeug/` (Inhalte in `ka
 - Keine externen Inhalte, keine Datenübertragung, keine Anmeldung. Nur der Lernfortschritt wird lokal im Browser gespeichert. Der Klang wird im Browser erzeugt (Web Audio).
 - Texte, Aufgaben, Zeichnungen und Programmcode sind eigens erstellt. Die Notenbeispiele sind eigene Beispiele oder gemeinfreie Tonfolgen; Liedtitel werden nur als Hörhilfe genannt.
 - Notenzeichen: Schrift Bravura (Steinberg) unter der SIL Open Font License (`assets/OFL-Bravura.txt`). Schriften Atkinson Hyperlegible, Bricolage Grotesque und Caveat ebenfalls unter der SIL Open Font License (`assets/fonts/`).
+
+## Kursarbeit
+
+`kursarbeit/index.html`: Checkliste „Ich kann …“ zur Kursarbeit Notenlehre (alle Themen außer Intervallen und Quintenzirkel) mit Links zu Lerntexten und Übungen. Dazu zwei Probearbeiten (`kursarbeit/probearbeit-a.html`, `-b.html`) mit je 12 Aufgaben. Inhalte in `werkzeug/kursarbeit.py`.
