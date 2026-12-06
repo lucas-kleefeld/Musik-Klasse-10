@@ -588,7 +588,21 @@ main.stufe-gesperrt { display: none; }
 .checkliste .ka-links { grid-column: 2; font-size: 0.9rem; color: var(--tinte-weich); }
 .checkliste li:has(input:checked) { border-color: var(--farbe); background: var(--farbe-hell); }
 .ka-stand { font-weight: 700; }
+.ka-name, .nur-druck-inline { display: none; }
 @media print {
-  .checkliste li { break-inside: avoid; border-width: 1px; }
-  .ka-links, .ka-nicht-drucken { display: none !important; }
+  @page { size: A4; margin: 11mm 13mm; }
+  .ka-links, .ka-nicht-drucken, .ka-stand { display: none !important; }
+  .ka-checkliste { font-size: 8.6pt; line-height: 1.25; max-width: none; padding: 0; margin: 0; }
+  .ka-checkliste .kapitel-nr { font-size: 9pt; margin: 0; }
+  .ka-checkliste h1 { font-size: 17pt; margin: 0 0 1mm; }
+  .ka-checkliste .nur-druck-inline { display: inline !important; }
+  .ka-checkliste .ka-name { display: block !important; margin: 0 0 1.5mm; font-size: 9pt; }
+  .ka-checkliste .lead { font-size: 8.6pt; line-height: 1.3; margin: 0 0 1.5mm; color: #000; }
+  .ka-checkliste h3 { font-size: 9.5pt; margin: 2.2mm 0 0.6mm; break-after: avoid; }
+  .ka-checkliste h3::after { display: none; }
+  .ka-checkliste .checkliste { gap: 0; margin: 0; }
+  .ka-checkliste .checkliste li { break-inside: avoid; border: 0; border-bottom: 0.5px solid #bbb; border-radius: 0; background: none !important; padding: 0.7mm 0; grid-template-columns: 4mm 1fr; gap: 0 2mm; }
+  .ka-checkliste .checkliste input { appearance: none; -webkit-appearance: none; width: 3.2mm; height: 3.2mm; margin: 0.4mm 0 0; border: 0.8px solid #000; border-radius: 0.6mm; background: #fff; }
+  .ka-checkliste .checkliste input:checked { background: #fff; }
+  .ka-checkliste .checkliste input:checked::after { content: "✓"; display: block; font-size: 8pt; line-height: 3mm; text-align: center; }
 }
