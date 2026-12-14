@@ -18,12 +18,20 @@
   </header>
   <main id="inhalt">
 
-<article class="spalte lerntext">
+<article class="spalte lerntext druckblatt"><!--druckblatt-->
+<header class="db-kopf db-nur-druck">
+  <div class="db-symbol"><svg class="ill symbol" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect class="s2 f-gelb" x="4" y="14" width="8" height="36" rx="3"/><rect class="s2 f-weiss" x="12" y="14" width="8" height="36" rx="3"/><rect class="s2 f-weiss" x="20" y="14" width="8" height="36" rx="3"/><rect class="s2 f-weiss" x="28" y="14" width="8" height="36" rx="3"/><rect class="s2 f-gelb" x="36" y="14" width="8" height="36" rx="3"/><rect class="s2 f-weiss" x="44" y="14" width="8" height="36" rx="3"/><rect class="s2 f-weiss" x="52" y="14" width="8" height="36" rx="3"/><rect class="d" x="9.6" y="14" width="4.8" height="21.599999999999998" rx="2"/><rect class="d" x="17.6" y="14" width="4.8" height="21.599999999999998" rx="2"/><rect class="d" x="33.6" y="14" width="4.8" height="21.599999999999998" rx="2"/><rect class="d" x="41.6" y="14" width="4.8" height="21.599999999999998" rx="2"/><rect class="d" x="49.6" y="14" width="4.8" height="21.599999999999998" rx="2"/></svg></div>
+  <div class="db-titel"><span class="db-reihe">Musik Klasse 10 · Notenlehre · Arbeitsblatt</span>
+  <span class="db-h">Intervalle</span></div>
+  <div class="db-name"><span>Name: <i></i></span><span>Klasse: <i class="kurz"></i> Datum: <i class="kurz"></i></span></div>
+</header>
+<section class="db-wissen db-nur-druck mit-begriffe"><div class="db-merke"><strong>Das Wichtigste</strong><p>Ein Intervall ist der Abstand zweier Töne. Den Namen bestimmt man in zwei Schritten: Stufen zählen (Prime bis Oktave) und Halbtöne zählen. Prime, Quarte, Quinte und Oktave sind rein; Sekunde, Terz, Sexte und Septime sind groß oder klein. Kleine Terz = 3, große Terz = 4, reine Quinte = 7 Halbtöne.</p></div><div class="db-begriffe"><strong>Fachbegriffe</strong><ul><li>Intervall</li></ul></div></section>
+<p class="db-auftrag db-nur-druck">Bearbeite die Aufgaben. Nutze das Kapitel und den Kasten „Das Wichtigste“.</p>
   <div class="uebung-kopf"><svg class="ill symbol" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect class="s2 f-gelb" x="4" y="14" width="8" height="36" rx="3"/><rect class="s2 f-weiss" x="12" y="14" width="8" height="36" rx="3"/><rect class="s2 f-weiss" x="20" y="14" width="8" height="36" rx="3"/><rect class="s2 f-weiss" x="28" y="14" width="8" height="36" rx="3"/><rect class="s2 f-gelb" x="36" y="14" width="8" height="36" rx="3"/><rect class="s2 f-weiss" x="44" y="14" width="8" height="36" rx="3"/><rect class="s2 f-weiss" x="52" y="14" width="8" height="36" rx="3"/><rect class="d" x="9.6" y="14" width="4.8" height="21.599999999999998" rx="2"/><rect class="d" x="17.6" y="14" width="4.8" height="21.599999999999998" rx="2"/><rect class="d" x="33.6" y="14" width="4.8" height="21.599999999999998" rx="2"/><rect class="d" x="41.6" y="14" width="4.8" height="21.599999999999998" rx="2"/><rect class="d" x="49.6" y="14" width="4.8" height="21.599999999999998" rx="2"/></svg><h1>Aufgaben: Intervalle</h1></div>
   <p class="legende">Grundlage ist <a href="../kapitel/10-intervalle.html">Kapitel 10: Intervalle</a>.
   AFB I = wiedergeben, AFB II = anwenden und erklären, AFB III = beurteilen und gestalten.</p>
   <div class="knopfreihe nicht-drucken">
-    <button class="knopf leise" type="button" onclick="window.print()">Als Arbeitsblatt drucken</button>
+    <button class="knopf leise" type="button" onclick="window.druckblattDrucken ? druckblattDrucken() : window.print()">Als Arbeitsblatt drucken</button>
   </div>
   <p class="nur-druck">Name: ______________________________ &nbsp; Datum: ______________</p>
   <ol class="aufgaben">
@@ -40,5 +48,6 @@
       <p>Musikkurs Klasse 10: Notenlehre. Keine Anmeldung, keine Datenübertragung. Welche Übungen du gelöst hast, merkt sich nur dein Browser auf diesem Gerät.</p>
     </div>
   </footer>
+<script src="../assets/druckblatt.js" defer></script>
 </body>
 </html>

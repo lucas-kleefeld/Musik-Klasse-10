@@ -18,12 +18,20 @@
   </header>
   <main id="inhalt">
 
-<article class="spalte lerntext">
+<article class="spalte lerntext druckblatt"><!--druckblatt-->
+<header class="db-kopf db-nur-druck">
+  <div class="db-symbol"><svg class="ill symbol" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect class="s2 f-weiss" x="4" y="52" width="7" height="6"/><rect class="s2 f-weiss" x="11" y="47" width="7" height="11"/><rect class="s2 f-gelb" x="18" y="42" width="7" height="16"/><rect class="s2 f-weiss" x="25" y="37" width="7" height="21"/><rect class="s2 f-weiss" x="32" y="32" width="7" height="26"/><rect class="s2 f-weiss" x="39" y="27" width="7" height="31"/><rect class="s2 f-gelb" x="46" y="22" width="7" height="36"/><rect class="s2 f-weiss" x="53" y="17" width="7" height="41"/></svg></div>
+  <div class="db-titel"><span class="db-reihe">Musik Klasse 10 · Notenlehre · Arbeitsblatt</span>
+  <span class="db-h">Ganz- und Halbtöne, Dur-Tonleiter</span></div>
+  <div class="db-name"><span>Name: <i></i></span><span>Klasse: <i class="kurz"></i> Datum: <i class="kurz"></i></span></div>
+</header>
+<section class="db-wissen db-nur-druck mit-begriffe"><div class="db-merke"><strong>Das Wichtigste</strong><p>Halbton = benachbarte Tasten, Ganzton = zwei Halbtöne. Natürliche Halbtöne liegen zwischen e–f und h–c. Jede Dur-Tonleiter hat den Bauplan 1 – 1 – ½ – 1 – 1 – 1 – ½: Halbtöne zwischen der 3./4. und 7./8. Stufe. Auf anderen Grundtönen sorgen Vorzeichen dafür, dass der Bauplan stimmt.</p></div><div class="db-begriffe"><strong>Fachbegriffe</strong><ul><li>Halbton</li><li>Ganzton</li><li>Tonleiter</li><li>Dur-Tonleiter</li><li>Tonart</li></ul></div></section>
+<p class="db-auftrag db-nur-druck">Bearbeite die Aufgaben. Nutze das Kapitel und den Kasten „Das Wichtigste“.</p>
   <div class="uebung-kopf"><svg class="ill symbol" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect class="s2 f-weiss" x="4" y="52" width="7" height="6"/><rect class="s2 f-weiss" x="11" y="47" width="7" height="11"/><rect class="s2 f-gelb" x="18" y="42" width="7" height="16"/><rect class="s2 f-weiss" x="25" y="37" width="7" height="21"/><rect class="s2 f-weiss" x="32" y="32" width="7" height="26"/><rect class="s2 f-weiss" x="39" y="27" width="7" height="31"/><rect class="s2 f-gelb" x="46" y="22" width="7" height="36"/><rect class="s2 f-weiss" x="53" y="17" width="7" height="41"/></svg><h1>Aufgaben: Ganz- und Halbtöne, Dur-Tonleiter</h1></div>
   <p class="legende">Grundlage ist <a href="../kapitel/08-dur-tonleiter.html">Kapitel 8: Ganz- und Halbtöne, Dur-Tonleiter</a>.
   AFB I = wiedergeben, AFB II = anwenden und erklären, AFB III = beurteilen und gestalten.</p>
   <div class="knopfreihe nicht-drucken">
-    <button class="knopf leise" type="button" onclick="window.print()">Als Arbeitsblatt drucken</button>
+    <button class="knopf leise" type="button" onclick="window.druckblattDrucken ? druckblattDrucken() : window.print()">Als Arbeitsblatt drucken</button>
   </div>
   <p class="nur-druck">Name: ______________________________ &nbsp; Datum: ______________</p>
   <ol class="aufgaben">
@@ -40,5 +48,6 @@
       <p>Musikkurs Klasse 10: Notenlehre. Keine Anmeldung, keine Datenübertragung. Welche Übungen du gelöst hast, merkt sich nur dein Browser auf diesem Gerät.</p>
     </div>
   </footer>
+<script src="../assets/druckblatt.js" defer></script>
 </body>
 </html>

@@ -18,12 +18,20 @@
   </header>
   <main id="inhalt">
 
-<article class="spalte lerntext">
+<article class="spalte lerntext druckblatt"><!--druckblatt-->
+<header class="db-kopf db-nur-druck">
+  <div class="db-symbol"><svg class="ill symbol" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle class="s2 f-weiss" cx="32" cy="32" r="24"/><circle class="s2 f-gelb-weich" cx="32" cy="32" r="13"/><text class="hk" x="32" y="16" text-anchor="middle">C</text><text class="hk" x="52" y="38" text-anchor="middle">G</text><text class="hk" x="12" y="38" text-anchor="middle">F</text></svg></div>
+  <div class="db-titel"><span class="db-reihe">Musik Klasse 10 · Notenlehre · Arbeitsblatt</span>
+  <span class="db-h">Der Quintenzirkel</span></div>
+  <div class="db-name"><span>Name: <i></i></span><span>Klasse: <i class="kurz"></i> Datum: <i class="kurz"></i></span></div>
+</header>
+<section class="db-wissen db-nur-druck mit-begriffe"><div class="db-merke"><strong>Das Wichtigste</strong><p>Im Quintenzirkel sind die Tonarten im Quintabstand angeordnet. Im Uhrzeigersinn (Quinte aufwärts) kommt je ein Kreuz dazu, gegen den Uhrzeigersinn (Quinte abwärts) je ein b. Reihenfolge der Kreuze: fis cis gis dis ais eis; der b’s: b es as des ges ces. Letztes Kreuz + Halbton = Dur-Grundton; vorletztes b = Dur-Grundton. Innen stehen die parallelen Moll-Tonarten.</p></div><div class="db-begriffe"><strong>Fachbegriffe</strong><ul><li>Quintenzirkel</li></ul></div></section>
+<p class="db-auftrag db-nur-druck">Bearbeite die Aufgaben. Nutze das Kapitel und den Kasten „Das Wichtigste“.</p>
   <div class="uebung-kopf"><svg class="ill symbol" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle class="s2 f-weiss" cx="32" cy="32" r="24"/><circle class="s2 f-gelb-weich" cx="32" cy="32" r="13"/><text class="hk" x="32" y="16" text-anchor="middle">C</text><text class="hk" x="52" y="38" text-anchor="middle">G</text><text class="hk" x="12" y="38" text-anchor="middle">F</text></svg><h1>Aufgaben: Der Quintenzirkel</h1></div>
   <p class="legende">Grundlage ist <a href="../kapitel/12-quintenzirkel.html">Kapitel 12: Der Quintenzirkel</a>.
   AFB I = wiedergeben, AFB II = anwenden und erklären, AFB III = beurteilen und gestalten.</p>
   <div class="knopfreihe nicht-drucken">
-    <button class="knopf leise" type="button" onclick="window.print()">Als Arbeitsblatt drucken</button>
+    <button class="knopf leise" type="button" onclick="window.druckblattDrucken ? druckblattDrucken() : window.print()">Als Arbeitsblatt drucken</button>
   </div>
   <p class="nur-druck">Name: ______________________________ &nbsp; Datum: ______________</p>
   <ol class="aufgaben">
@@ -40,5 +48,6 @@
       <p>Musikkurs Klasse 10: Notenlehre. Keine Anmeldung, keine Datenübertragung. Welche Übungen du gelöst hast, merkt sich nur dein Browser auf diesem Gerät.</p>
     </div>
   </footer>
+<script src="../assets/druckblatt.js" defer></script>
 </body>
 </html>

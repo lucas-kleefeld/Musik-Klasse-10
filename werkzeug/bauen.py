@@ -322,3 +322,8 @@ seite("index.html", "Notenlehre", f"""
 """, beschreibung="Notenlehre für den Musikkurs Klasse 10: Notenwerte, Pausen, Violinschlüssel, Vorzeichen, Dynamik, Tonleitern, Intervalle, Dreiklänge und Quintenzirkel.",
      skripte=JS_NOTEN)
 print("fertig:", len(FREI), "Kapitel freigeschaltet")
+
+
+# Arbeitsblätter: Druckfassung auf einer A4-Seite
+import druckblatt
+druckblatt.alle()

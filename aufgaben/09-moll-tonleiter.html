@@ -18,12 +18,20 @@
   </header>
   <main id="inhalt">
 
-<article class="spalte lerntext">
+<article class="spalte lerntext druckblatt"><!--druckblatt-->
+<header class="db-kopf db-nur-druck">
+  <div class="db-symbol"><svg class="ill symbol" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect class="s2 f-weiss" x="4" y="52" width="7" height="6"/><rect class="s2 f-blau" x="11" y="47" width="7" height="11"/><rect class="s2 f-weiss" x="18" y="42" width="7" height="16"/><rect class="s2 f-weiss" x="25" y="37" width="7" height="21"/><rect class="s2 f-blau" x="32" y="32" width="7" height="26"/><rect class="s2 f-weiss" x="39" y="27" width="7" height="31"/><rect class="s2 f-weiss" x="46" y="22" width="7" height="36"/><rect class="s2 f-weiss" x="53" y="17" width="7" height="41"/></svg></div>
+  <div class="db-titel"><span class="db-reihe">Musik Klasse 10 · Notenlehre · Arbeitsblatt</span>
+  <span class="db-h">Moll-Tonleitern</span></div>
+  <div class="db-name"><span>Name: <i></i></span><span>Klasse: <i class="kurz"></i> Datum: <i class="kurz"></i></span></div>
+</header>
+<section class="db-wissen db-nur-druck mit-begriffe"><div class="db-merke"><strong>Das Wichtigste</strong><p>Natürliches Moll hat den Bauplan 1 – ½ – 1 – 1 – ½ – 1 – 1 mit Halbtönen zwischen 2./3. und 5./6. Stufe. Jede Dur-Tonart hat eine parallele Moll-Tonart mit denselben Vorzeichen. Ihr Grundton liegt eine kleine Terz (drei Halbtöne) unter dem Dur-Grundton. Im harmonischen Moll ist die 7. Stufe erhöht (Leitton).</p></div><div class="db-begriffe"><strong>Fachbegriffe</strong><ul><li>Moll</li><li>Natürlichen Moll-Tonleiter</li><li>Paralleltonarten</li></ul></div></section>
+<p class="db-auftrag db-nur-druck">Bearbeite die Aufgaben. Nutze das Kapitel und den Kasten „Das Wichtigste“.</p>
   <div class="uebung-kopf"><svg class="ill symbol" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect class="s2 f-weiss" x="4" y="52" width="7" height="6"/><rect class="s2 f-blau" x="11" y="47" width="7" height="11"/><rect class="s2 f-weiss" x="18" y="42" width="7" height="16"/><rect class="s2 f-weiss" x="25" y="37" width="7" height="21"/><rect class="s2 f-blau" x="32" y="32" width="7" height="26"/><rect class="s2 f-weiss" x="39" y="27" width="7" height="31"/><rect class="s2 f-weiss" x="46" y="22" width="7" height="36"/><rect class="s2 f-weiss" x="53" y="17" width="7" height="41"/></svg><h1>Aufgaben: Moll-Tonleitern</h1></div>
   <p class="legende">Grundlage ist <a href="../kapitel/09-moll-tonleiter.html">Kapitel 9: Moll-Tonleitern</a>.
   AFB I = wiedergeben, AFB II = anwenden und erklären, AFB III = beurteilen und gestalten.</p>
   <div class="knopfreihe nicht-drucken">
-    <button class="knopf leise" type="button" onclick="window.print()">Als Arbeitsblatt drucken</button>
+    <button class="knopf leise" type="button" onclick="window.druckblattDrucken ? druckblattDrucken() : window.print()">Als Arbeitsblatt drucken</button>
   </div>
   <p class="nur-druck">Name: ______________________________ &nbsp; Datum: ______________</p>
   <ol class="aufgaben">
@@ -40,5 +48,6 @@
       <p>Musikkurs Klasse 10: Notenlehre. Keine Anmeldung, keine Datenübertragung. Welche Übungen du gelöst hast, merkt sich nur dein Browser auf diesem Gerät.</p>
     </div>
   </footer>
+<script src="../assets/druckblatt.js" defer></script>
 </body>
 </html>
