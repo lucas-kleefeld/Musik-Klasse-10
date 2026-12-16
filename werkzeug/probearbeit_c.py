@@ -30,33 +30,33 @@ def aufgaben(L):
     a = []
 
     # 1 ------------------------------------------------------------------
-    namen = ["halbe Note", "Achtelpause", "Sechzehntelnote", "ganze Pause"]
+    namen = ["halbe Note", "Viertelpause", "Achtelnote", "ganze Pause"]
     lab = namen if L else [LINIE] * 4
     a.append(("Notenwerte, Pausen und Punktierung", 4, f"""
 <p><b>a)</b> Schreibe den Namen unter jedes Zeichen.</p>
-{_fig(" ".join(f"{t}@{l.replace(' ', '_')}" for t, l in zip(["C4/2", "R/8", "C4/16", "R/1"], lab)), 130 if L else 75, rhythmus=True)}
+{_fig(" ".join(f"{t}@{l.replace(' ', '_')}" for t, l in zip(["C4/2", "R/4", "C4/8", "R/1"], lab)), 130 if L else 75, rhythmus=True)}
 <p><b>b)</b> Wie viele Viertel dauert eine punktierte halbe Note? {_antw("3 Viertel (2 + 1)", L, "40mm")}</p>
-<p><b>c)</b> Eine Achteltriole dauert insgesamt so lange wie … {_antw("eine Viertelnote (3 Achtel in der Zeit von 2 Achteln)", L, "60mm")}</p>
+<p><b>c)</b> Wie viele Achtelnoten dauern so lange wie eine halbe Note? {_antw("4 Achtel", L, "40mm")}</p>
 <p class="pc-pv">Punkte: a) je ½ · b) 1 · c) 1</p>"""))
 
     # 2 ------------------------------------------------------------------
-    zaehl = ["1", "2_+", "3_a_+_a", "4-tri-o"]
-    rh = "C4/4@{0} ( C4/8@{1} C4/8 ) ( C4/16@{2} C4/16 C4/16 C4/16 ) 3( C4/8@{3} C4/8 C4/8 )"
+    zaehl = ["1", "2_+", "3", "4_+"]
+    rh = "C4/4@{0} ( C4/8@{1} C4/8 ) C4/4@{2} ( C4/8@{3} C4/8 )"
     rh = rh.format(*(zaehl if L else [LINIE] * 4))
-    tl = ("C4/2 C4/4 | C4/4. C4/8 C4/4 | R/4 ( C4/8 C4/8 ) C4/4 | C4/2. |." if L
-          else "C4/2 C4/4 C4/4. C4/8 C4/4 R/4 ( C4/8 C4/8 ) C4/4 C4/2.")
+    tl = ("C4/2 C4/4 | C4/4 C4/4 C4/4 | R/4 ( C4/8 C4/8 ) C4/4 | C4/2. |." if L
+          else "C4/2 C4/4 C4/4 C4/4 C4/4 R/4 ( C4/8 C4/8 ) C4/4 C4/2.")
     a.append(("Rhythmus und Takt", 5, f"""
 <p><b>a)</b> Schreibe die Zählzeiten unter den Takt.</p>
-{_fig(rh, 125 if L else 105, rhythmus=True, takt="4/4")}
+{_fig(rh, 75, rhythmus=True, takt="4/4")}
 <p><b>b)</b> Setze im 3/4-Takt die fehlenden Taktstriche.</p>
 {_fig(tl, 120, rhythmus=True, takt="3/4")}
 <p class="pc-pv">Punkte: a) je Schlag ½ · b) je richtigem Taktstrich 1</p>"""))
 
     # 3 ------------------------------------------------------------------
-    v = ["E5", "C4", "A4", "G#4", "Bb4", "Eb4"]
-    vn = ["e″", "c′", "a′", "gis′", "b′", "es′"]
-    b = ["G2", "C3", "E3", "A2"]
-    bn = ["G", "c", "e", "A"]
+    v = ["G4", "E5", "C5", "F#4", "A4", "Bb4"]
+    vn = ["g′", "e″", "c″", "fis′", "a′", "b′"]
+    b = ["C3", "F3", "A2", "G2"]
+    bn = ["c", "f", "A", "G"]
     a.append(("Noten lesen", 5, f"""
 <div class="pc-zwei"><div style="flex:3">
 <p><b>a)</b> Schreibe die Tonnamen mit Oktavlage (z. B. c′, c″) unter die Noten.</p>
@@ -68,8 +68,8 @@ def aufgaben(L):
 <p class="pc-pv">Punkte: je Ton ½{" · im Bassschlüssel genügt der Buchstabe" if L else ""}</p>"""))
 
     # 4 ------------------------------------------------------------------
-    ziel = ["F#4", "Bb4", "Eb5", "A4", "D5", "C#5"]
-    zn = ["fis′", "b′", "es″", "a′", "d″", "cis″"]
+    ziel = ["G4", "F#4", "C5", "A4", "Bb4", "D5"]
+    zn = ["g′", "fis′", "c″", "a′", "b′", "d″"]
     if L:
         n4 = _fig(" ".join(f"{t}/1@{n}" for t, n in zip(ziel, zn)), 110)
     else:
@@ -80,8 +80,8 @@ def aufgaben(L):
 <p class="pc-pv">Punkte: je Ton ½</p>"""))
 
     # 5 ------------------------------------------------------------------
-    dyn = [("pp", "sehr leise"), ("mf", "mittellaut"), ("ff", "sehr laut"), ("crescendo", "allmählich lauter werden"),
-           ("decrescendo", "allmählich leiser werden"), ("sforzato (sfz)", "plötzlich stark betont")]
+    dyn = [("p", "leise"), ("mf", "mittellaut"), ("ff", "sehr laut"), ("f", "laut"),
+           ("crescendo", "allmählich lauter werden"), ("decrescendo", "allmählich leiser werden")]
     zeilen = "".join(f'<tr><th>{dyn[k][0]}</th><td>{_antw(dyn[k][1], L)}</td><th>{dyn[k + 3][0]}</th><td>{_antw(dyn[k + 3][1], L)}</td></tr>' for k in range(3))
     a.append(("Dynamik", 3, f"""
 <p>Erkläre die Zeichen.</p>
@@ -90,31 +90,31 @@ def aufgaben(L):
 
     # 6 ------------------------------------------------------------------
     if L:
-        sk = _fig("A4/1 B4/1 *C#5/1@HT *D5/1@HT E5/1 F#5/1 *G#5/1@HT *A5/1@HT", 110)
+        sk = _fig("G4/1 A4/1 *B4/1@HT *C5/1@HT D5/1 E5/1 *F#5/1@HT *G5/1@HT", 110)
     else:
-        sk = _fig("A4/1 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _", 110, breite=360, oben=3.5, unten=2.5)
+        sk = _fig("G4/1 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _", 110, breite=360, oben=3.5, unten=2.5)
     a.append(("Dur und Moll", 5, f"""
-<p><b>a)</b> Notiere die A-Dur-Tonleiter aufwärts mit den nötigen Vorzeichen. Der Grundton ist vorgegeben. Markiere die Halbtonschritte mit einem Bogen.</p>
+<p><b>a)</b> Notiere die G-Dur-Tonleiter aufwärts mit dem nötigen Vorzeichen. Der Grundton ist vorgegeben. Markiere die Halbtonschritte mit einem Bogen.</p>
 {sk}
-<p><b>b)</b> Wie heißt die parallele Moll-Tonart zu F-Dur? {_antw("d-Moll (beide haben ein b)", L, "50mm")}</p>
-<p><b>c)</b> Welche Stufe wird im harmonischen Moll erhöht? Wie heißt dieser Ton in a-Moll? {_antw("die 7. Stufe: gis (statt g)", L, "45mm")}</p>
+<p><b>b)</b> Wie heißt die parallele Moll-Tonart zu C-Dur? {_antw("a-Moll", L, "50mm")}</p>
+<p><b>c)</b> Zwischen welchen Stammtönen liegen die natürlichen Halbtonschritte? {_antw("e – f und h – c", L, "45mm")}</p>
 <p class="pc-pv">Punkte: a) Töne mit Vorzeichen 2, Halbtöne (3–4 und 7–8) 1 · b) 1 · c) 1</p>"""))
 
     # 7 ------------------------------------------------------------------
-    art = ["Dur", "Moll", "vermindert"]
+    art = ["Dur", "Moll", "Dur"]
     if L:
-        notiert = _fig("[G4 B4 D5]/1@G-Dur _ _ [E4 G4 B4]/1@e-Moll", 60)
+        notiert = _fig("[F4 A4 C5]/1@F-Dur _ _ [D4 F4 A4]/1@d-Moll", 60)
     else:
-        notiert = _fig("G4/1@G-Dur _ _ _ _ E4/1@e-Moll", 60)
+        notiert = _fig("F4/1@F-Dur _ _ _ _ D4/1@d-Moll", 60)
     a.append(("Dreiklänge", 5, f"""
 <div class="pc-zwei"><div style="flex:3">
-<p><b>a)</b> Welche Dreiklänge sind das? Schreibe Dur, Moll oder vermindert darunter.</p>
-{_fig(" ".join(f"{t}/1@{n if L else LINIE} _" for t, n in zip(["[D4 F#4 A4]", "[A4 C5 E5]", "[E4 G4 Bb4]"], art)), 90)}
+<p><b>a)</b> Welche Dreiklänge sind das? Schreibe Dur oder Moll darunter.</p>
+{_fig(" ".join(f"{t}/1@{n if L else LINIE} _" for t, n in zip(["[C4 E4 G4]", "[A4 C5 E5]", "[G4 B4 D5]"], art)), 90)}
 </div><div style="flex:2">
 <p><b>b)</b> Ergänze die Dreiklänge über dem Grundton.</p>
 {notiert}
 </div></div>
-<p class="pc-pv">Punkte: a) je 1 · b) je 1{" (G-Dur: g – h – d · e-Moll: e – g – h)" if L else ""}</p>"""))
+<p class="pc-pv">Punkte: a) je 1 · b) je 1{" (F-Dur: f – a – c · d-Moll: d – f – a)" if L else ""}</p>"""))
     return a
 
 
