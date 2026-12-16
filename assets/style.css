@@ -739,3 +739,68 @@ html.druck-messen .druckblatt .aufgabe-noten { margin: 0 !important; }
   .pc-blatt .pc-kopf { padding: 2mm 3mm; margin: 0 0 2mm; }
   .pc-blatt p { margin: 1mm 0; }
 }
+
+/* ==== iPad-Arbeit ==== */
+.pr-body { background: var(--papier, #f6f1e7); }
+.pr-huelle { max-width: 860px; margin: 0 auto; padding: 1.2rem 1rem 7rem; }
+.pr-karte { background: var(--flaeche, #fff); border: 2px solid var(--tinte); border-radius: 14px; padding: 1.1rem 1.2rem; margin: 0 0 1.2rem; }
+.pr-karte label { display: block; font-weight: 700; margin: .8rem 0 .3rem; }
+.pr-karte input[type=text], .pr-karte input[type=password], .pr-karte textarea { width: 100%; font-size: 1.1rem; padding: .6rem .7rem; border: 2px solid var(--tinte); border-radius: 10px; box-sizing: border-box; }
+.pr-fehler { color: #b00020; font-weight: 700; min-height: 1.2em; }
+.pr-regeln li { margin: .3rem 0; }
+.pr-kopf { display: flex; justify-content: space-between; gap: 1rem; align-items: end; flex-wrap: wrap; border-bottom: 3px solid var(--farbe); padding-bottom: .6rem; margin-bottom: 1rem; }
+.pr-kopf h1 { margin: 0; }
+.pr-person { margin: 0; text-align: right; }
+.pr-aufgabe { background: var(--flaeche, #fff); border: 2px solid var(--tinte); border-radius: 14px; padding: 1rem 1.1rem; margin: 0 0 1.2rem; }
+.pr-aufgabe h2 { margin: 0 0 .6rem; font-size: 1.25rem; display: flex; justify-content: space-between; gap: 1rem; }
+.pr-aufgabe h2::after { display: none !important; }
+.pr-punkte { font-size: .95rem; color: var(--farbe); white-space: nowrap; }
+.pr-teil { border-top: 1px dashed #bbb; padding: .8rem 0 .4rem; }
+.pr-teil:first-of-type { border-top: 0; }
+.pr-frage { font-weight: 700; margin: 0 0 .5rem; }
+.pr-hinweis { font-size: .92rem; color: #555; margin: .2rem 0 .5rem; }
+.pr-noten .noten { margin: .3rem 0; }
+.pr-optionen { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .5rem; }
+.pr-option { display: flex; gap: .6rem; align-items: center; text-align: left; font: inherit; padding: .7rem .8rem; min-height: 3rem; border: 2px solid var(--tinte); border-radius: 12px; background: #fff; color: var(--tinte); cursor: pointer; }
+.pr-option[aria-checked=true] { background: var(--farbe); color: #fff; border-color: var(--farbe); }
+.pr-option[aria-checked=true] .noten .ng, .pr-option[aria-checked=true] .noten .nl { fill: #fff; stroke: #fff; }
+.pr-option .pr-noten { flex: 1; } .pr-option .noten { max-height: 70px; }
+.pr-buchst { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; border: 2px solid currentColor; font-weight: 700; flex: none; }
+.pr-felder { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .5rem .8rem; }
+.pr-feld span { display: block; font-size: .85rem; color: #555; }
+.pr-feld input { width: 100%; box-sizing: border-box; font-size: 1.2rem; padding: .5rem .6rem; border: 2px solid var(--tinte); border-radius: 10px; }
+.pr-oktav { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-top: .6rem; font-size: .9rem; }
+.pr-auswahl-liste { display: grid; gap: .5rem; }
+.pr-auswahl-zeile { display: grid; grid-template-columns: 9rem 1fr; gap: .8rem; align-items: center; }
+.pr-auswahl-zeile select { font-size: 1.05rem; padding: .5rem; border: 2px solid var(--tinte); border-radius: 10px; background: #fff; }
+.pr-notenfelder { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .8rem; }
+.pr-notenfeld { border: 2px solid var(--tinte); border-radius: 12px; padding: .4rem .5rem .5rem; background: #fff; }
+.pr-notenfeld.pr-vorgabe { border-style: dashed; }
+.pr-nf-label { display: block; font-weight: 700; text-align: center; }
+.pr-nf-bild { cursor: pointer; touch-action: manipulation; }
+.pr-nf-bild .noten { margin: 0 auto; max-width: 100% !important; width: 100%; }
+.pr-nf-knoepfe { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: center; }
+.pr-nf-knoepfe .knopf, .pr-takt-knoepfe .knopf { min-width: 2.6rem; }
+.knopf[aria-pressed=true] { background: var(--farbe) !important; color: #fff !important; border-color: var(--farbe) !important; }
+.pr-takt-knoepfe { display: flex; flex-wrap: wrap; gap: .4rem; }
+.pr-leiste { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: center; gap: 1rem; padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom)); background: var(--flaeche, #fff); border-top: 3px solid var(--tinte); z-index: 10; }
+.pr-zaehler { font-weight: 700; }
+.pr-dialog { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: grid; place-items: center; padding: 1rem; z-index: 20; }
+.pr-dialog .pr-karte { max-width: 520px; width: 100%; }
+.pr-qr svg { width: min(78vw, 360px); height: auto; display: block; margin: .8rem auto; border: 1px solid #ddd; }
+.pr-qr.klein svg { width: 200px; margin: .5rem 0; }
+.pr-qr.gross svg { width: min(90vw, 80vh); }
+.pr-pruef { font-size: 1.3rem; letter-spacing: .05em; }
+.pr-abgabe { text-align: center; }
+.pr-reset { margin-top: 1.5rem; text-align: left; font-size: .9rem; }
+.pr-tabelle { width: 100%; border-collapse: collapse; margin: .6rem 0; }
+.pr-tabelle th, .pr-tabelle td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+.pr-zeile { cursor: pointer; } .pr-zeile:hover { background: var(--farbe-hell, #eef); }
+.pr-auswertung td:first-child { width: 18%; color: #555; }
+.pr-pz { white-space: nowrap; }
+.pr-p { display: inline-block; min-width: 4.6rem; font-weight: 700; padding: .1rem .4rem; border-radius: 6px; }
+.pr-p.voll { background: #d9f2df; } .pr-p.teil { background: #fff1c7; } .pr-p.null { background: #fde0e0; }
+.pr-summe { font-size: 1.2rem; }
+.pr-check { display: flex !important; gap: .4rem; align-items: flex-start; font-weight: 400 !important; }
+.pr-hinweis-karte { background: #fff8d9; }
+@media print { .pr-leiste, .pr-nf-knoepfe, .pr-takt-knoepfe { display: none !important; } }

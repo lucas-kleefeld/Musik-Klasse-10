@@ -295,6 +295,36 @@ for _L in (False, True):
           beschreibung="Probearbeit C zur Kursarbeit Notenlehre zum Ausdrucken (30 Minuten)")
 
 # ======================================================================
+# iPad-Arbeit (verschlüsselt): Schülerseite und Lehrerseite.
+# Aufgaben und Lösungen liegen nur verschlüsselt in kursarbeit/ipad/*.enc.json
+# (erzeugt mit werkzeug/arbeit_verschluesseln.js, Klartext nicht im Repo).
+def _ipad_seite(datei, titel, haupt_id, skript):
+    _js = ["glyphen.js", "noten.js", "krypto.js", "qrcode.js", "arbeit-gemeinsam.js", skript]
+    _html = f"""<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{titel} – Musik Klasse 10</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+{"".join(f'  <script src="../../assets/{j}" defer></script>{chr(10)}' for j in _js)}</head>
+<body class="reihe-1 pr-body">
+  <main id="inhalt"><div class="pr-huelle" id="{haupt_id}"><p class="pr-laden">Wird geladen …</p></div></main>
+  <noscript><p>Für diese Seite muss JavaScript aktiviert sein.</p></noscript>
+</body>
+</html>
+"""
+    with open(os.path.join(REPO, "kursarbeit", "ipad", datei), "w", encoding="utf-8") as _f:
+        _f.write(_html)
+
+os.makedirs(os.path.join(REPO, "kursarbeit", "ipad"), exist_ok=True)
+for _d in ("arbeit.enc.json", "loesung.enc.json"):
+    shutil.copy(os.path.join(REPO, "werkzeug", "ipad_daten", _d), os.path.join(REPO, "kursarbeit", "ipad", _d))
+_ipad_seite("index.html", "Kursarbeit", "pruefung", "pruefung.js")
+_ipad_seite("lehrkraft.html", "Lehrerseite", "lehrkraft", "lehrkraft.js")
+
+# ======================================================================
 # Startseite: Lernpfad
 pfad = []
 for stufe, (sname, klasse) in STUFEN.items():
