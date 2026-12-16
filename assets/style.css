@@ -699,3 +699,43 @@ html.druck-messen .druckblatt .aufgaben svg { max-height: calc(var(--db-noten, 1
 html.druck-messen .druckblatt .notenbeispiel { margin: 1mm 0 !important; padding: 1mm 2mm !important; box-shadow: none !important; }
 html.druck-messen .druckblatt .aufgabe-noten { margin: 0 !important; }
 /* ==== Ende Arbeitsblatt-Druck ==== */
+
+/* Probearbeit C (Druck) */
+.pc-blatt { font-size: 1rem; }
+.pc-blatt h2.pc-h { font-size: 1.15rem; margin: 1.4rem 0 .4rem; display: flex; justify-content: space-between; gap: 1rem; border-bottom: 2px solid var(--farbe); padding-bottom: .2rem; }
+.pc-blatt h2.pc-h span { font-size: .9rem; white-space: nowrap; }
+.pc-blatt .pc-noten { margin: .3rem 0 .6rem; }
+.pc-blatt .pc-noten .noten { margin-inline: 0; max-width: 100% !important; }
+.pc-blatt .pc-noten .nlabel { font-size: 11px; }
+.pc-blatt .pc-unter { display: flex; justify-content: space-between; max-width: 110mm; margin: -.4rem 0 .6rem; font-size: .9rem; }
+.pc-blatt .pc-antwort { display: inline-block; border-bottom: 1px solid #777; min-height: 1.3em; vertical-align: bottom; }
+.pc-blatt .pc-lsg, .pc-loesung .noten .nlabel { color: #b00020; font-weight: 700; }
+.pc-blatt .pc-pv { font-size: .8rem; color: #666; margin: .1rem 0 .4rem; }
+.pc-blatt .pc-tab { border-collapse: collapse; width: 100%; }
+.pc-blatt .pc-tab th { text-align: left; width: 19%; white-space: nowrap; padding: .35rem .5rem; font-weight: 700; }
+.pc-blatt .pc-zwei { display: flex; gap: 6mm; align-items: flex-start; }
+.pc-blatt .pc-zwei > div { min-width: 0; }
+.pc-blatt .pc-tab td { padding: .35rem .5rem; }
+.pc-blatt .pc-tab td .pc-antwort { width: 100%; }
+.pc-blatt .pc-kopf { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; align-items: end; border: 2px solid var(--farbe); border-radius: 10px; padding: .6rem .9rem; margin: .4rem 0 .6rem; }
+.pc-blatt .pc-kopf .pc-name { font-size: .95rem; }
+.pc-blatt .pc-seitenumbruch { break-before: page; }
+@media print {
+  @page { size: A4; margin: 13mm 14mm; }
+  .pc-blatt { font-size: 10.5pt; }
+  .pc-blatt h2.pc-h { font-size: 12pt; margin: 3mm 0 1mm; }
+  .pc-blatt .pc-tab, .pc-blatt .pc-tab th, .pc-blatt .pc-tab td { border: 0 !important; background: none !important; }
+  .pc-blatt .pc-noten { margin: 1mm 0 2mm; }
+  .pc-blatt .pc-pv { font-size: 8pt; margin: 0 0 1mm !important; }
+  .pc-blatt .pc-tab th, .pc-blatt .pc-tab td { padding: 1.2mm 2mm; }
+  .pc-blatt section { break-inside: avoid; }
+}
+.pc-blatt h2.pc-h::after, .pc-blatt h2.pc-h::before { display: none !important; }
+.pc-blatt h2.pc-h span { margin-left: auto; }
+@media print {
+  .pc-blatt .pc-noten .noten { width: 100% !important; height: auto; }
+  .pc-blatt .pc-tab th, .pc-blatt .pc-tab td { padding: .6mm 2mm !important; }
+  .pc-blatt h1 { font-size: 18pt; }
+  .pc-blatt .pc-kopf { padding: 2mm 3mm; margin: 0 0 2mm; }
+  .pc-blatt p { margin: 1mm 0; }
+}

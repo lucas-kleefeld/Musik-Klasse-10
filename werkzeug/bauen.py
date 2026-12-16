@@ -236,6 +236,7 @@ seite("kursarbeit/index.html", "Kursarbeit: Checkliste", f"""
   <div class="knopfreihe ka-nicht-drucken">
     <a class="knopf" href="probearbeit-a.html">Probearbeit A</a>
     <a class="knopf" href="probearbeit-b.html">Probearbeit B</a>
+    <a class="knopf" href="probearbeit-c.html">Probearbeit C zum Ausdrucken</a>
     <button type="button" class="knopf leise" id="ka-drucken">Checkliste drucken</button>
   </div>
   <p class="ka-stand" id="ka-stand" aria-live="polite"></p>
@@ -262,6 +263,36 @@ for _key, _pa in KA.PROBEARBEITEN.items():
   <nav class="weiter" aria-label="Navigation"><a href="index.html">Zur Checkliste</a><a href="probearbeit-{_ander}.html">{"Weiter: Probearbeit B" if _key == "a" else "Zurück: Probearbeit A"}</a></nav>
 </article>""", krumen=[("Notenlehre", "../index.html"), ("Kursarbeit", "index.html"), (_pa["titel"], None)],
           beschreibung=f"{_pa['titel']} zur Kursarbeit Notenlehre", skripte=["assets/uebungen.js"] + JS_NOTEN)
+
+# ======================================================================
+# Probearbeit C zum Ausdrucken (30 Minuten) mit Lösungsblatt
+import probearbeit_c as PC
+for _L in (False, True):
+    _aufg = PC.aufgaben(_L)
+    _summe = sum(p for _, p, _ in _aufg)
+    _teile = []
+    for _n, (_t, _p, _inh) in enumerate(_aufg, 1):
+        _umbruch = ""
+        _teile.append(f'<section class="pc-aufgabe{_umbruch}"><h2 class="pc-h">Aufgabe {_n}: {html.escape(_t)} <span>/ {_p} Punkte</span></h2>{_inh}</section>')
+    _datei = "probearbeit-c-loesung.html" if _L else "probearbeit-c.html"
+    _titel = "Probearbeit C: Lösung" if _L else "Probearbeit C"
+    _knoepfe = ('<a class="knopf leise" href="probearbeit-c.html">Zur Probearbeit</a>' if _L
+                else '<a class="knopf leise" href="probearbeit-c-loesung.html">Lösung ansehen</a>')
+    seite(f"kursarbeit/{_datei}", f"Kursarbeit: {_titel}", f"""
+<article class="spalte lerntext pc-blatt{' pc-loesung' if _L else ''}">
+  <div class="pc-kopf">
+    <div><p class="kapitel-nr">Musik Klasse 10 · Notenlehre</p><h1 style="margin:0">{_titel}</h1></div>
+    <div class="pc-name">{"Erwartungshorizont" if _L else "Name: ______________________<br>Datum: _____________"}</div>
+    <p style="margin:0;grid-column:1/-1">Bearbeitungszeit: <b>30 Minuten</b> · Hilfsmittel: keine · Insgesamt <b>{_summe} Punkte</b></p>
+  </div>
+  <div class="knopfreihe nicht-drucken">
+    <button class="knopf" type="button" onclick="window.print()">{"Lösung" if _L else "Probearbeit"} drucken</button>
+    {_knoepfe}
+    <a class="knopf leise" href="index.html">Zur Checkliste</a>
+  </div>
+  {"".join(_teile)}
+</article>""", krumen=[("Notenlehre", "../index.html"), ("Kursarbeit", "index.html"), (_titel, None)],
+          beschreibung="Probearbeit C zur Kursarbeit Notenlehre zum Ausdrucken (30 Minuten)")
 
 # ======================================================================
 # Startseite: Lernpfad
