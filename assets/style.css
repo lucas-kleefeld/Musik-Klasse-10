@@ -804,3 +804,30 @@ html.druck-messen .druckblatt .aufgabe-noten { margin: 0 !important; }
 .pr-check { display: flex !important; gap: .4rem; align-items: flex-start; font-weight: 400 !important; }
 .pr-hinweis-karte { background: #fff8d9; }
 @media print { .pr-leiste, .pr-nf-knoepfe, .pr-takt-knoepfe { display: none !important; } }
+
+/* Lehrerseite: Ergebnis drucken (höchstens zwei Seiten) */
+@media print {
+  .pr-body { background: #fff !important; }
+  .pr-huelle { max-width: none !important; padding: 0 !important; }
+  .lk-detail { font-size: 7.6pt; line-height: 1.25; }
+  .lk-detail h1 { font-size: 14pt; margin: 0 0 1mm; }
+  .lk-detail > p { margin: 0 0 1mm; }
+  .lk-detail .pr-summe { font-size: 10pt; }
+  .lk-detail .pr-noten, .lk-detail .knopfreihe, .lk-detail .pr-hinweis, .lk-detail .pr-pz button { display: none !important; }
+  .lk-detail .lk-spalten { column-count: 2; column-gap: 6mm; }
+  .lk-detail .pr-aufgabe { border: 0; border-radius: 0; padding: 0; margin: 0 0 2mm; break-inside: auto; }
+  .lk-detail .pr-aufgabe h2 { font-size: 9pt; margin: 0 0 .5mm; border-bottom: 1px solid #333; }
+  .lk-detail .pr-teil { border: 0; padding: .3mm 0; break-inside: avoid; }
+  .lk-detail .pr-frage { font-size: 7.4pt; margin: 0; }
+  .lk-detail .pr-tabelle { margin: 0; }
+  .lk-detail .pr-tabelle th { display: none; }
+  .lk-detail .pr-tabelle td { padding: .1mm 1mm; border-bottom: 1px solid #e3e3e3; font-size: 7.4pt; }
+  .lk-detail .pr-p { min-width: 0; padding: 0 1mm; }
+  .lk-detail .pr-auswertung td:first-child { width: 14%; }
+}
+@page { margin: 10mm; }
+@media print {
+  .lk-detail .pr-teil, .lk-detail .pr-aufgabe { overflow: visible !important; }
+  .lk-detail .pr-tabelle { table-layout: auto; width: 100%; }
+  .lk-detail .pr-auswertung td:first-child { white-space: nowrap; padding-left: .5mm !important; color: #444; }
+}

@@ -175,6 +175,7 @@
   }
 
   function uebersicht(neu) {
+    wurzel.classList.remove("lk-detail");
     wurzel.innerHTML = "";
     wurzel.appendChild(el("h1", { text: "Lehrerseite: " + arbeit.titel }));
     if (neu) wurzel.appendChild(karte([el("p", { html: "<b>Eingerichtet.</b> Lade jetzt unten die <b>Sicherung</b> herunter und bewahre sie gut auf. Ohne Sicherung und Passwort lassen sich Abgaben nicht mehr öffnen, wenn die Browserdaten gelöscht werden." })], "pr-hinweis-karte"));
@@ -264,6 +265,7 @@
   function detail(pruef, hinweis) {
     var erg = lies(ERG) || {}, e = pruef ? erg[pruef] : null;
     wurzel.innerHTML = "";
+    wurzel.classList.add("lk-detail");
     wurzel.appendChild(el("div", { "class": "knopfreihe" }, [el("button", { "class": "knopf leise", type: "button", text: "← Zur Übersicht", onclick: function () { uebersicht(); } })]));
     if (hinweis) wurzel.appendChild(el("p", { "class": "pr-hinweis", text: hinweis }));
     var summeEl = el("p", { "class": "pr-summe" });
@@ -275,6 +277,8 @@
     function summeNeu() { if (e) { var p = punkteVon(e); summeEl.innerHTML = "Ergebnis: <b>" + fmt(p.summe) + " von " + fmt(arbeit.gesamt) + " Punkten</b> (" + Math.round(100 * p.summe / arbeit.gesamt) + " %)"; } }
     summeNeu();
     var felder = AR.felder(arbeit);
+    var spalten = el("div", { "class": "lk-spalten" });
+    wurzel.appendChild(spalten);
     arbeit.aufgaben.forEach(function (a, ai) {
       var sek = el("section", { "class": "pr-aufgabe" }, [el("h2", { html: "Aufgabe " + (ai + 1) + ": " + esc(a.titel) + ' <span class="pr-punkte">' + fmt(a.punkte) + " P.</span>" })]);
       a.teile.forEach(function (t) {
@@ -309,7 +313,7 @@
         });
         box.appendChild(tab); sek.appendChild(box);
       });
-      wurzel.appendChild(sek);
+      spalten.appendChild(sek);
     });
     if (e) wurzel.appendChild(el("div", { "class": "knopfreihe nicht-drucken" }, [
       el("button", { "class": "knopf leise", type: "button", text: "Drucken", onclick: function () { window.print(); } }),
